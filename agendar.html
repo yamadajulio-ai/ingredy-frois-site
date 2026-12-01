@@ -14,9 +14,10 @@
   <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#5B7B6F">
-  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="css/style.css?v=11">
   <link rel="stylesheet" href="css/consent.css?v=1">
   <link rel="stylesheet" href="css/pre-agendamento.css?v=1">
+  <script src="js/google-tag.js?v=3"></script>
 </head>
 <body>
 <div class="pa">
@@ -123,7 +124,7 @@
   </footer>
 </div>
 
-<script src="js/consent.js?v=2"></script>
+<script src="js/consent.js?v=3"></script>
 <script>
 (function () {
   var WHATSAPP = '5531989498642';
@@ -234,8 +235,10 @@
   // Passou nas 4 perguntas: registra o Lead e abre o WhatsApp sozinho depois de REDIRECT_DELAY_MS
   function qualificado() {
     var link = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(mensagem());
+    if (window.ifWhatsApp) link = window.ifWhatsApp.marcar(link);   // " (G)" se veio do Google (js/google-tag.js)
     whats.href = link;
     registrarLead();
+    if (window.ifWhatsApp) window.ifWhatsApp.conversao();          // conversão do Google Ads
     cancelarRedirecionamento();
     redirectTimer = setTimeout(function () {
       redirectTimer = null;

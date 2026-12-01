@@ -177,9 +177,7 @@ function track(eventName, params) {
   if (metaEvent && typeof window.fbq === 'function') {
     window.fbq('track', metaEvent, { content_name: params.location });
   }
-  if (typeof window.gtag === 'function') {
-    window.gtag('event', eventName, params);
-  }
+  // Google Ads: a conversão do WhatsApp é enviada por js/google-tag.js, sem o nome da página.
 }
 
 document.querySelectorAll('a[data-cta="whatsapp"]').forEach(el => {

@@ -62,6 +62,13 @@
     }
   }
 
+  // Tag do Google (js/google-tag.js): libera só medição; ad_personalization fica sempre negado.
+  function updateGoogleConsent(state) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('consent', 'update', { ad_storage: state, ad_user_data: state });
+    }
+  }
+
   function buildBanner() {
     const banner = document.createElement('div');
     banner.className = 'cookie-banner';
@@ -69,7 +76,7 @@
     banner.setAttribute('aria-label', 'Aviso de cookies');
     banner.innerHTML = `
       <p class="cookie-banner__text">
-        Usamos cookies e o Pixel da Meta para medir o acesso ao site e o resultado dos anúncios.
+        Usamos cookies, o Pixel da Meta e a tag do Google para medir o acesso ao site e o resultado dos anúncios.
         Eles só são ativados com a sua permissão. Saiba mais na
         <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.
       </p>
@@ -97,8 +104,10 @@
     bannerEl.hidden = true;
     if (choice === ACCEPTED) {
       loadMetaPixel();
+      updateGoogleConsent('granted');
     } else {
       revokeMetaPixel();
+      updateGoogleConsent('denied');
     }
   }
 

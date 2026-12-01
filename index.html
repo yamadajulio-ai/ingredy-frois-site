@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#5B7B6F">
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=13">
   <link rel="stylesheet" href="css/consent.css?v=1">
   <script src="js/google-tag.js?v=3"></script>
 </head>
@@ -41,7 +41,7 @@
         <li><a href="abordagens.html" class="nav__link">Abordagens</a></li>
         <li><a href="formacoes.html" class="nav__link">Formações</a></li>
         <li><a href="investimento.html" class="nav__link">Investimento</a></li>
-        <li><a href="contato.html" class="nav__link nav__cta">Agende sua Sessão</a></li>
+        <li><a href="https://wa.me/5531989498642?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20sess%C3%A3o." class="nav__link nav__cta" data-cta="whatsapp" data-location="header" target="_blank" rel="noopener">Agende pelo WhatsApp</a></li>
       </ul>
       <button class="nav__toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="primary-navigation">
         <span></span>
@@ -69,6 +69,13 @@
           </a>
           <a href="sobre.html" class="btn btn--outline">Saiba Mais</a>
         </div>
+        <p class="hero__note">Você pode me contar brevemente o que está buscando. Não precisa explicar tudo de uma vez.</p>
+        <ul class="trust-list" aria-label="Informações do atendimento">
+          <li>Atendimento particular, com recibo para reembolso do plano</li>
+          <li>Sessões semanais de 50 min, on-line</li>
+          <li>Sigilo profissional</li>
+          <li>CRP 04/58314</li>
+        </ul>
         <a href="https://instagram.com/psic.ingredy" class="hero__instagram" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
           <span>@psic.ingredy</span>
@@ -119,6 +126,34 @@
         </div>
       </div>
       <p class="credential__more fade-in"><a href="formacoes.html">Ver todas as formações</a></p>
+    </div>
+  </section>
+
+  <!-- Como começar -->
+  <section class="section section--white">
+    <div class="section__container">
+      <div class="section__header fade-in">
+        <span class="section__tag">Como começar</span>
+        <h2 class="section__title">Começar é mais simples do que parece</h2>
+      </div>
+      <ol class="steps fade-in">
+        <li class="step">
+          <span class="step__num">1</span>
+          <h3 class="step__title">Você me chama no WhatsApp</h3>
+          <p class="step__text">Pode contar brevemente o que está buscando, para você ou para alguém da sua família.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">2</span>
+          <h3 class="step__title">Conversamos sobre o atendimento</h3>
+          <p class="step__text">Explico como funciona o acompanhamento, os valores e os horários disponíveis.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">3</span>
+          <h3 class="step__title">Primeira sessão on-line</h3>
+          <p class="step__text">50 minutos por Google Meet ou WhatsApp, de onde você estiver, no Brasil ou no exterior.</p>
+        </li>
+      </ol>
+      <p class="steps__cta fade-in"><a href="https://wa.me/5531989498642?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20sess%C3%A3o." class="btn btn--whatsapp" data-cta="whatsapp" data-location="home-passos" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>
     </div>
   </section>
 
@@ -178,6 +213,42 @@
           <div class="faq-item__answer">
             <p>Não, os atendimentos são particulares. Emito recibo para solicitação de reembolso,
             conforme as condições do seu plano de saúde.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__question">Nunca fiz terapia. Como é a primeira sessão?</summary>
+          <div class="faq-item__answer">
+            <p>É um primeiro encontro para entender o que trouxe você até aqui e o momento que está vivendo, e combinar como vamos trabalhar. Você não precisa chegar sabendo o que dizer.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__question">Terapia on-line funciona?</summary>
+          <div class="faq-item__answer">
+            <p>Sim. O atendimento psicológico on-line é regulamentado pelo Conselho Federal de Psicologia (Resolução CFP nº 9/2024) e segue as mesmas normas éticas e de sigilo do atendimento presencial.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__question">Qual é o valor da sessão?</summary>
+          <div class="faq-item__answer">
+            <p>Os valores e as formas de pagamento são informados pelo WhatsApp, junto com os horários disponíveis.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__question">Com que frequência acontecem as sessões?</summary>
+          <div class="faq-item__answer">
+            <p>As sessões são semanais, em dia e horário combinados. A regularidade ajuda a dar continuidade ao acompanhamento.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__question">O que conversamos fica entre nós?</summary>
+          <div class="faq-item__answer">
+            <p>Sim. O sigilo é um dever ético da psicóloga, previsto no Código de Ética Profissional. Recomendo escolher um lugar reservado e usar fones de ouvido durante as sessões.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__question">Você atende pessoas de qualquer cidade ou do exterior?</summary>
+          <div class="faq-item__answer">
+            <p>Sim. Como o atendimento é on-line, atendo pacientes e familiares em todo o Brasil e no exterior.</p>
           </div>
         </details>
       </div>

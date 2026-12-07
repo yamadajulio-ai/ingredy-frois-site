@@ -3,14 +3,18 @@
 // - Começa com tudo negado; libera ad_storage e ad_user_data só depois do "Aceitar" do banner (consent.js).
 // - ad_personalization fica sempre negado: saúde é categoria sensível no Google (sem remarketing).
 // - Conversão = abrir o WhatsApp (clique num link wa.me ou abertura automática do pré-agendamento).
-// - Quem chega por anúncio do Google leva " (G)" no fim da mensagem do WhatsApp, para a Ingredy saber a origem.
+// - Origem no fim da mensagem do WhatsApp, para a Ingredy saber de onde a pessoa veio:
+//   " (Google)" = anúncio do Google; " (Instagram)" = Instagram ou Facebook; sem marca = digitou o site, busca orgânica etc.
+//   Vale a última origem vista nos últimos 30 dias. Não guarda nenhum dado da pessoa, só o nome da origem.
 (function () {
   var GOOGLE_ADS_ID = 'AW-17978946860';
   var CONVERSAO_WHATSAPP = 'AW-17978946860/ZhXuCMT93ZAcEKzqg_1C';
   var CONSENT_KEY = 'if_cookie_consent';
-  var ORIGEM_KEY = 'if_origem_google';
+  var ORIGEM_KEY = 'if_origem';
+  var ORIGEM_GOOGLE_ANTIGA_KEY = 'if_origem_google';   // versão anterior (só Google): ainda lida
   var ORIGEM_VALIDADE_MS = 30 * 24 * 60 * 60 * 1000;
-  var MARCA_GOOGLE = ' (G)';
+  var MARCAS = { google: ' (Google)', instagram: ' (Instagram)' };
+  var MARCAS_ANTIGAS = [' (G)'];
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
@@ -42,24 +46,51 @@
   window.gtag('js', new Date());
   window.gtag('config', GOOGLE_ADS_ID, { allow_ad_personalization_signals: false });
 
-  // Origem: guarda só que a pessoa veio do Google (nenhum identificador), por 30 dias.
-  var veioDoGoogle = false;
-  var parametros = new URLSearchParams(window.location.search);
-  if (parametros.has('gclid') || parametros.has('gbraid') || parametros.has('wbraid')) {
-    veioDoGoogle = true;
-    gravarArmazenado(ORIGEM_KEY, String(Date.now()));
+  // Origem: guarda só o nome da origem (google ou instagram) e quando foi vista, por 30 dias.
+  function detectarOrigemAgora() {
+    var parametros = new URLSearchParams(window.location.search);
+    if (parametros.has('gclid') || parametros.has('gbraid') || parametros.has('wbraid')) return 'google';
+    var utm = (parametros.get('utm_source') || parametros.get('origem') || '').toLowerCase();
+    if (utm.indexOf('google') !== -1) return 'google';
+    if (utm === 'ig' || utm.indexOf('instagram') !== -1 || utm.indexOf('facebook') !== -1 || utm === 'fb') return 'instagram';
+    if (parametros.has('fbclid')) return 'instagram';
+    var referrer = (document.referrer || '').toLowerCase();
+    if (/(^|\.|\/)(instagram|facebook)\.com/.test(referrer)) return 'instagram';
+    if (/Instagram|FBAN|FBAV/.test(navigator.userAgent || '')) return 'instagram';   // navegador de dentro do app
+    return null;
+  }
+
+  function origemGuardada() {
+    try {
+      var salvo = JSON.parse(lerArmazenado(ORIGEM_KEY) || 'null');
+      if (salvo && MARCAS[salvo.origem] && Date.now() - salvo.em < ORIGEM_VALIDADE_MS) return salvo.origem;
+    } catch (erro) { /* valor estranho: ignora */ }
+    var googleAntigo = Number(lerArmazenado(ORIGEM_GOOGLE_ANTIGA_KEY));
+    if (googleAntigo > 0 && Date.now() - googleAntigo < ORIGEM_VALIDADE_MS) return 'google';
+    return null;
+  }
+
+  var origem = detectarOrigemAgora();
+  if (origem) {
+    gravarArmazenado(ORIGEM_KEY, JSON.stringify({ origem: origem, em: Date.now() }));
   } else {
-    var marcadoEm = Number(lerArmazenado(ORIGEM_KEY));
-    veioDoGoogle = marcadoEm > 0 && Date.now() - marcadoEm < ORIGEM_VALIDADE_MS;
+    origem = origemGuardada();
+  }
+
+  function semMarca(texto) {
+    var marcas = MARCAS_ANTIGAS.concat([MARCAS.google, MARCAS.instagram]);
+    for (var i = 0; i < marcas.length; i++) {
+      if (texto.slice(-marcas[i].length) === marcas[i]) return texto.slice(0, -marcas[i].length);
+    }
+    return texto;
   }
 
   function marcarLinkWhatsApp(link) {
-    if (!veioDoGoogle) return link;
+    if (!origem) return link;
     try {
       var url = new URL(link);
-      var texto = url.searchParams.get('text') || '';
-      if (texto.slice(-MARCA_GOOGLE.length) === MARCA_GOOGLE) return link;
-      url.searchParams.set('text', texto + MARCA_GOOGLE);
+      var texto = semMarca(url.searchParams.get('text') || '');
+      url.searchParams.set('text', texto + MARCAS[origem]);
       return url.toString();
     } catch (erro) {
       return link;

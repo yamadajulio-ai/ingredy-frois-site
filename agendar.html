@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="css/style.css?v=13">
   <link rel="stylesheet" href="css/consent.css?v=1">
   <link rel="stylesheet" href="css/pre-agendamento.css?v=1">
-  <script src="js/google-tag.js?v=3"></script>
+  <script src="js/google-tag.js?v=4"></script>
 </head>
 <body>
 <div class="pa">
@@ -235,7 +235,7 @@
   // Passou nas 4 perguntas: registra o Lead e abre o WhatsApp sozinho depois de REDIRECT_DELAY_MS
   function qualificado() {
     var link = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(mensagem());
-    if (window.ifWhatsApp) link = window.ifWhatsApp.marcar(link);   // " (G)" se veio do Google (js/google-tag.js)
+    if (window.ifWhatsApp) link = window.ifWhatsApp.marcar(link);   // " (Google)" ou " (Instagram)" conforme a origem (js/google-tag.js)
     whats.href = link;
     registrarLead();
     if (window.ifWhatsApp) window.ifWhatsApp.conversao();          // conversão do Google Ads

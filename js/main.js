@@ -217,12 +217,8 @@ const waChat = document.getElementById('waChat');
 const waClose = document.getElementById('waClose');
 
 if (waBtn && waChat) {
-  // Auto-open after 8s only if user hasn't closed it before
-  if (!localStorage.getItem('wa_widget_closed')) {
-    setTimeout(() => {
-      waChat.classList.add('active');
-    }, 8000);
-  }
+  // O chat só abre quando a pessoa toca no botão: abrir sozinho cobria o texto
+  // no celular e pesa na experiência da página no Google (regra 29, ponto 4).
 
   waBtn.addEventListener('click', () => {
     waChat.classList.toggle('active');

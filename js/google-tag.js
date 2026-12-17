@@ -4,7 +4,9 @@
 // - ad_personalization fica sempre negado: saúde é categoria sensível no Google (sem remarketing).
 // - Conversão = abrir o WhatsApp (clique num link wa.me ou abertura automática do pré-agendamento).
 // - Origem no fim da mensagem do WhatsApp, para a Ingredy saber de onde a pessoa veio:
-//   " (Google)" = anúncio do Google; " (Instagram)" = Instagram ou Facebook; sem marca = digitou o site, busca orgânica etc.
+//   " (Google)" = anúncio do Google; " (Instagram)" = Instagram ou Facebook;
+//   " (IA)" = veio de um assistente de IA (ChatGPT, Perplexity, Gemini, Copilot, Claude);
+//   " (Busca)" = busca orgânica, sem anúncio (Google, Bing, DuckDuckGo, Yahoo, Ecosia); sem marca = digitou o site, link direto etc.
 //   Vale a última origem vista nos últimos 30 dias. Não guarda nenhum dado da pessoa, só o nome da origem.
 (function () {
   var GOOGLE_ADS_ID = 'AW-17978946860';
@@ -13,7 +15,7 @@
   var ORIGEM_KEY = 'if_origem';
   var ORIGEM_GOOGLE_ANTIGA_KEY = 'if_origem_google';   // versão anterior (só Google): ainda lida
   var ORIGEM_VALIDADE_MS = 30 * 24 * 60 * 60 * 1000;
-  var MARCAS = { google: ' (Google)', instagram: ' (Instagram)' };
+  var MARCAS = { google: ' (Google)', instagram: ' (Instagram)', ia: ' (IA)', busca: ' (Busca)' };
   var MARCAS_ANTIGAS = [' (G)'];
 
   window.dataLayer = window.dataLayer || [];
@@ -51,12 +53,17 @@
     var parametros = new URLSearchParams(window.location.search);
     if (parametros.has('gclid') || parametros.has('gbraid') || parametros.has('wbraid')) return 'google';
     var utm = (parametros.get('utm_source') || parametros.get('origem') || '').toLowerCase();
+    var referrer = (document.referrer || '').toLowerCase();
+    // Assistente de IA: o ChatGPT põe utm_source=chatgpt.com nos links; os outros aparecem no referrer.
+    var IA = /(chatgpt|openai|perplexity|gemini\.google|bard\.google|copilot\.microsoft|claude\.ai|meta\.ai)/;
+    if (IA.test(utm) || IA.test(referrer)) return 'ia';
     if (utm.indexOf('google') !== -1) return 'google';
     if (utm === 'ig' || utm.indexOf('instagram') !== -1 || utm.indexOf('facebook') !== -1 || utm === 'fb') return 'instagram';
     if (parametros.has('fbclid')) return 'instagram';
-    var referrer = (document.referrer || '').toLowerCase();
     if (/(^|\.|\/)(instagram|facebook)\.com/.test(referrer)) return 'instagram';
     if (/Instagram|FBAN|FBAV/.test(navigator.userAgent || '')) return 'instagram';   // navegador de dentro do app
+    // Busca orgânica: veio do buscador sem clique de anúncio (o anúncio do Google sempre traz gclid).
+    if (/^https?:\/\/([a-z0-9-]+\.)*(google|bing|duckduckgo|yahoo|ecosia)\.[a-z.]+(\/|$)/.test(referrer)) return 'busca';
     return null;
   }
 
@@ -78,7 +85,7 @@
   }
 
   function semMarca(texto) {
-    var marcas = MARCAS_ANTIGAS.concat([MARCAS.google, MARCAS.instagram]);
+    var marcas = MARCAS_ANTIGAS.concat([MARCAS.google, MARCAS.instagram, MARCAS.ia, MARCAS.busca]);
     for (var i = 0; i < marcas.length; i++) {
       if (texto.slice(-marcas[i].length) === marcas[i]) return texto.slice(0, -marcas[i].length);
     }

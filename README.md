@@ -21,7 +21,10 @@ Site profissional da psicologa Ingredy Frois.
 ├── contato.html            # Pagina de contato
 ├── depressao.html          # Especialidade: depressao
 ├── transtorno-bipolar.html # Especialidade: transtorno bipolar
-├── landing-page.html       # Landing page alternativa
+├── landing-page.html       # Antiga: só redireciona pra home (noindex)
+├── agendar.html            # Pré-agendamento (anúncios da Meta)
+├── llms.txt                # Resumo do site pros assistentes de IA
+├── <chave>.txt             # Chave do IndexNow (Bing)
 ├── sitemap.xml             # Sitemap para SEO
 ├── robots.txt              # Configuracao para crawlers
 └── CNAME                   # Dominio customizado (ingredyfrois.com.br)
@@ -48,13 +51,17 @@ Site profissional da psicologa Ingredy Frois.
 
 - `sitemap.xml` com todas as paginas
 - `robots.txt` permitindo todos os crawlers
-- JSON-LD structured data em cada pagina HTML (tipos: LocalBusiness, ProfilePage, MedicalWebPage, FAQPage, ItemList)
+- JSON-LD structured data em cada pagina HTML (tipos: ProfessionalService, Person, MedicalWebPage com autora e data de revisao, FAQPage, ItemList)
+- `llms.txt` na raiz e IndexNow (chave em `<chave>.txt`): ao mudar pagina, avisar o Bing pelo IndexNow
+- Origem no WhatsApp (`js/google-tag.js`): (Google) anuncio, (Instagram), (IA) assistente de IA, (Busca) busca organica
 
 ## Imagens Principais
 
-- `IMG_2503.JPEG` — foto hero da homepage (circulo com CSS)
-- `IMG_4668.JPG.jpeg` — foto da secao "sobre" na homepage
+- `foto-perfil.jpg` — foto do topo da home e das paginas de bipolar e depressao
+- `IMG_4815.JPG.jpeg` — imagem de compartilhamento (og:image); `IMG_4825.JPG.jpeg` — pagina Sobre
+- `ingredy-consultorio.jpg` — paginas de bipolar e depressao
 - `logo-if.svg` / `logo-if.png` — logo do site
+- Fotos que nao eram usadas sairam do site em 17/12/2026 (copia na pasta da cliente no GUIMAOPS)
 - Favicons: `favicon.ico`, `favicon.svg`, `favicon-32x32.png`, `apple-touch-icon.png`
 
 ## Como Editar

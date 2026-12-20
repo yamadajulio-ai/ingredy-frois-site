@@ -52,7 +52,7 @@
   </url>
   <url>
     <loc>https://ingredyfrois.com.br/artigos.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -83,6 +83,16 @@
   <url>
     <loc>https://ingredyfrois.com.br/terapia-online-depressao.html</loc>
     <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ingredyfrois.com.br/bipolar-tipo-1-e-tipo-2.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ingredyfrois.com.br/pensamentos-negativos-depressao.html</loc>
+    <lastmod>2026-12-19</lastmod>
     <priority>0.6</priority>
   </url>
 </urlset>
